@@ -1,0 +1,20 @@
+# Memfault SDK configuration
+CONFIG_MEMFAULT=y
+CONFIG_MEMFAULT_PROJECT_KEY="YOUR_PROJECT_KEY_HERE"
+
+# Enable task watchdog via Memfault
+CONFIG_MEMFAULT_TASK_WATCHDOG=y
+
+# FreeRTOS timer task stack size (needed for watchdog callback)
+CONFIG_FREERTOS_TIMER_TASK_STACK_DEPTH=4096
+
+# ESP32 target
+CONFIG_IDF_TARGET="esp32"
+
+# WiFi
+CONFIG_ESP_WIFI_SSID="your_ssid"
+CONFIG_ESP_WIFI_PASSWORD="your_password"
+
+# Console
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=n
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
