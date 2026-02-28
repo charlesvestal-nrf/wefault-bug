@@ -96,13 +96,6 @@ static void prv_example_task(void *pvParameters) {
   memfault_task_watchdog_feed(&s_example_task_channel);
 
   while (1) {
-    // BUG: This task sleeps for 120 seconds between iterations, but the
-    // task watchdog timeout is only 60 seconds. After the first iteration,
-    // the task will be asleep when the watchdog fires, causing a crash.
-    //
-    // The watchdog feed at the top of the loop won't help because the task
-    // spends most of its time in vTaskDelay — well past the 60s timeout.
-
     // Simulate doing some periodic work
     ESP_LOGI(TAG, "example_task: doing periodic work...");
     // ... (sensor reads, processing, etc.)
@@ -110,8 +103,8 @@ static void prv_example_task(void *pvParameters) {
     // Feed the watchdog after completing work
     memfault_task_watchdog_feed(&s_example_task_channel);
 
-    // Sleep for 2 minutes before next cycle — this exceeds the 60s watchdog!
-    vTaskDelay(pdMS_TO_TICKS(120 * 1000));
+    // Sleep for 30 seconds before next cycle (well within the 60s watchdog timeout)
+    vTaskDelay(pdMS_TO_TICKS(30 * 1000));
   }
 }
 
